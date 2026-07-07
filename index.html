@@ -134,11 +134,11 @@ const tests = [{
   subtitle: "Whole Exome Sequencing",
   color: orange,
   icon: "🔬",
-  who: "Pediatric patients with autism, epilepsy, developmental delays, or congenital anomalies, and adults with rare or undiagnosed conditions.",
+  who: "Pediatric patients with autism or epilepsy.",
   what: "Analyzes all ~20,000 protein-coding genes. Available as solo, duo, or trio analysis.",
-  why: "About 80% of rare diseases are genetic. Trio analysis (patient + both parents) increases diagnostic yield by 15–20%.",
+  why: "For children with autism or epilepsy, a genetic diagnosis can guide treatment, prognosis, and family planning. Trio analysis (patient + both parents) increases diagnostic yield by 15–20%.",
   stats: ["~20,000 genes analyzed", "Trio boosts yield 15–20%", "ACMG-supported", "Focus: pediatric autism & epilepsy"],
-  key: "For children with complex presentations like autism or epilepsy, Xenome can provide answers that guide the treatment path forward — in a single test.",
+  key: "For children with autism or epilepsy, Xenome can provide answers that guide the treatment path forward — in a single test.",
   next: "Results guide diagnosis and management; genetic counseling is coordinated for significant findings."
 }];
 const objections = [{
@@ -2034,36 +2034,27 @@ function App() {
     style: {
       fontFamily: "'Segoe UI',sans-serif",
       background: LG,
-      minHeight: "100vh"
+      minHeight: "100vh",
+      display: "flex",
+      flexDirection: "column"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       background: NAVY,
-      padding: "0 16px",
-      position: "sticky",
-      top: 0,
-      zIndex: 100,
-      boxShadow: "0 2px 12px rgba(0,0,0,0.3)"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      maxWidth: 1100,
-      margin: "0 auto"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
+      padding: "10px 18px",
       display: "flex",
       alignItems: "center",
-      gap: 14,
-      paddingTop: 12,
-      paddingBottom: 8,
-      borderBottom: "1px solid rgba(255,255,255,0.08)"
+      gap: 12,
+      position: "sticky",
+      top: 0,
+      zIndex: 200,
+      boxShadow: "0 2px 12px rgba(0,0,0,0.3)"
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
       color: WHITE,
       fontWeight: 900,
-      fontSize: 17,
+      fontSize: 16,
       letterSpacing: 1
     }
   }, "GeneID"), /*#__PURE__*/React.createElement("div", {
@@ -2074,13 +2065,10 @@ function App() {
       letterSpacing: 2,
       textTransform: "uppercase"
     }
-  }, "GTS Candidate Hub")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginLeft: "auto"
-    }
-  }, /*#__PURE__*/React.createElement("a", {
+  }, "GTS Candidate Hub")), /*#__PURE__*/React.createElement("a", {
     href: "mailto:careers@geneidlab.com",
     style: {
+      marginLeft: "auto",
       background: GOLD,
       color: NAVY,
       fontWeight: 800,
@@ -2089,30 +2077,46 @@ function App() {
       borderRadius: 7,
       textDecoration: "none"
     }
-  }, "Apply \u2192 careers@geneidlab.com"))), /*#__PURE__*/React.createElement("div", {
+  }, "Apply \u2192 careers@geneidlab.com")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
-      gap: 1,
-      overflowX: "auto",
-      paddingBottom: 0
+      flex: 1,
+      minHeight: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 232,
+      background: NAVY,
+      flexShrink: 0,
+      overflowY: "auto",
+      padding: "12px 0"
     }
   }, tabs.map(t => /*#__PURE__*/React.createElement("button", {
     key: t.id,
     onClick: () => setActiveTab(t.id),
     style: {
-      padding: "7px 11px",
+      display: "block",
+      width: "100%",
+      textAlign: "left",
       border: "none",
-      borderRadius: "5px 5px 0 0",
-      background: activeTab === t.id ? WHITE : "transparent",
-      color: activeTab === t.id ? NAVY : "rgba(255,255,255,0.5)",
+      background: activeTab === t.id ? "rgba(255,255,255,0.10)" : "transparent",
+      color: activeTab === t.id ? WHITE : "rgba(255,255,255,0.6)",
       fontWeight: activeTab === t.id ? 700 : 400,
-      fontSize: 11,
-      whiteSpace: "nowrap",
-      borderBottom: activeTab === t.id ? `2px solid ${GOLD}` : "2px solid transparent"
+      fontSize: 12.5,
+      lineHeight: 1.3,
+      padding: "9px 18px",
+      cursor: "pointer",
+      borderLeft: activeTab === t.id ? ("3px solid " + GOLD) : "3px solid transparent"
     }
-  }, t.icon, " ", t.label))))), /*#__PURE__*/React.createElement("div", {
+  }, t.icon, " ", t.label))), /*#__PURE__*/React.createElement("div", {
     style: {
-      padding: "6px 0 56px"
+      flex: 1,
+      minWidth: 0,
+      overflowY: "auto"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "6px 0 40px"
     }
   }, renderContent()), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2138,7 +2142,7 @@ function App() {
       color: "rgba(255,255,255,0.4)",
       fontSize: 11
     }
-  }, "GeneID Advanced Molecular Diagnostics \xB7 GeneIDLab.com \xB7 Montvale, NJ \xB7 CLIA | CAP | CMS")));
+  }, "GeneID Advanced Molecular Diagnostics \xB7 GeneIDLab.com \xB7 Montvale, NJ \xB7 CLIA | CAP | CMS")))));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));
 </script>
