@@ -16,14 +16,43 @@
   ::-webkit-scrollbar-thumb{background:#0a7c6e55;border-radius:3px}
   table{border-collapse:collapse;width:100%}
   pre{white-space:pre-wrap;font-family:'Segoe UI',sans-serif}
+  /* ── Mobile responsiveness ── */
+  @media (max-width:680px){
+    /* collapse hardcoded two-column grids to a single column */
+    [style*="1fr 1fr"]{grid-template-columns:1fr !important;}
+    /* trim oversized section paddings so content isn't squeezed */
+    [style*="32px 20px"]{padding:22px 15px !important;}
+    [style*="40px 44px"]{padding:26px 20px !important;}
+    [style*="34px 38px"]{padding:24px 20px !important;}
+    [style*="28px 34px"]{padding:22px 20px !important;}
+    [style*="20px 26px"]{padding:18px 16px !important;}
+    [style*="22px 28px"]{padding:18px 18px !important;}
+    [style*="20px 24px"]{padding:16px 16px !important;}
+    [style*="18px 22px"]{padding:15px 16px !important;}
+    /* cap large hero headings */
+    h1{font-size:25px !important;line-height:1.2 !important;}
+    h2{font-size:20px !important;}
+  }
 </style>
 </head>
 <body>
 <div id="root"></div>
 <script>
 const {
-  useState
+  useState,
+  useEffect
 } = React;
+function useIsMobile(bp) {
+  const q = bp || 760;
+  const [m, setM] = useState(typeof window !== "undefined" && window.innerWidth <= q);
+  useEffect(() => {
+    const on = () => setM(window.innerWidth <= q);
+    on();
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, [q]);
+  return m;
+}
 const TEAL = "#0a7c6e",
   TEAL_DARK = "#065a50",
   TEAL_LIGHT = "#e6f4f1",
@@ -2000,6 +2029,7 @@ function KnowYourNumbers() {
 // ── MAIN APP ──
 function App() {
   const [activeTab, setActiveTab] = useState("about");
+  const isMobile = useIsMobile(760);
   const renderContent = () => {
     switch (activeTab) {
       case "about":
@@ -2045,7 +2075,7 @@ function App() {
       display: "flex",
       alignItems: "center",
       gap: 12,
-      position: "sticky",
+      position: isMobile ? "static" : "sticky",
       top: 0,
       zIndex: 200,
       boxShadow: "0 2px 12px rgba(0,0,0,0.3)"
@@ -2075,16 +2105,31 @@ function App() {
       fontSize: 11,
       padding: "7px 14px",
       borderRadius: 7,
-      textDecoration: "none"
+      textDecoration: "none",
+      whiteSpace: "nowrap"
     }
-  }, "Apply \u2192 careers@geneidlab.com")), /*#__PURE__*/React.createElement("div", {
+  }, isMobile ? "Apply \u2192" : "Apply \u2192 careers@geneidlab.com")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
+      flexDirection: isMobile ? "column" : "row",
       flex: 1,
       minHeight: 0
     }
   }, /*#__PURE__*/React.createElement("div", {
-    style: {
+    style: isMobile ? {
+      width: "100%",
+      background: NAVY,
+      flexShrink: 0,
+      display: "flex",
+      overflowX: "auto",
+      WebkitOverflowScrolling: "touch",
+      gap: 6,
+      padding: "8px 10px",
+      position: "sticky",
+      top: 0,
+      zIndex: 200,
+      boxShadow: "0 2px 10px rgba(0,0,0,0.3)"
+    } : {
       width: 232,
       background: NAVY,
       flexShrink: 0,
@@ -2094,7 +2139,19 @@ function App() {
   }, tabs.map(t => /*#__PURE__*/React.createElement("button", {
     key: t.id,
     onClick: () => setActiveTab(t.id),
-    style: {
+    style: isMobile ? {
+      flexShrink: 0,
+      whiteSpace: "nowrap",
+      border: "none",
+      borderRadius: 20,
+      background: activeTab === t.id ? GOLD : "rgba(255,255,255,0.08)",
+      color: activeTab === t.id ? NAVY : "rgba(255,255,255,0.85)",
+      fontWeight: activeTab === t.id ? 800 : 600,
+      fontSize: 12.5,
+      lineHeight: 1.2,
+      padding: "8px 14px",
+      cursor: "pointer"
+    } : {
       display: "block",
       width: "100%",
       textAlign: "left",
